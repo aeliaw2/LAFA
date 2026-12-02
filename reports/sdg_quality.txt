@@ -1,0 +1,39 @@
+UN SDG quality assessment: Maternal mortality ratio (SH_STA_MORT, per 100,000 live births)
+Rows: 5640 | Areas: 235 (195 countries, 40 regions or aggregates)
+Areas without an ISO3 code (regions/aggregates): Africa; Americas; Asia; Australia and New Zealand; Caribbean; Central America; Central Asia; Central and Southern Asia; Developed regions (Europe, Cyprus, Israel, Northern America, Japan, Australia & New Zealand); Developing regions; Eastern Africa; Eastern Asia; Eastern Europe; Eastern and South-Eastern Asia; Europe; Europe and Northern America; Landlocked developing countries (LLDCs); Latin America and the Caribbean; Least Developed Countries (LDCs); Melanesia; Micronesia; Middle Africa; Northern Africa; Northern Africa and Western Asia; Northern America; Northern Europe; Oceania; Oceania (exc. Australia and New Zealand); Polynesia; Small island developing States (SIDS); South America; South-Eastern Asia; Southern Africa; Southern Asia; Southern Europe; Sub-Saharan Africa; Western Africa; Western Asia; Western Europe; World
+
+== ACCURACY ==
+Values that are not numbers: 0 {}
+Negative values: 0
+Country values range from 0.10725 to 1661.52114
+Highest country values (check they are plausible): South Sudan 2017: 1661.52; South Sudan 2000: 1657.76; Central African Republic 2019: 1650.19
+Nature of the values: {'M': 4680, 'N': 960} (M = modelled estimate)
+
+== COMPLETENESS ==
+Column completeness (% of rows filled in):
+  geoAreaCode: 100.0%
+  geoAreaName: 100.0%
+  timePeriodStart: 100.0%
+  value: 100.0%
+  lowerBound: 100.0%
+  upperBound: 100.0%
+Rows with no numeric value: 0 of 5640 (0.0%)
+Country-years present: 4680 of 4680 possible (195 countries x 24 years); 0 absent
+Countries missing at least one year: 0
+Countries covered: 195 of 249 countries and territories in ISO 3166
+Countries with a value in each year: 195 to 195
+
+== TIMELINESS ==
+Years: 24, from 2000 to 2023
+Countries with a value in the latest year (2023): 195
+FAOSTAT's 3-year windows run to 2023-2025, so windows ending after 2023 will average fewer than 3 years of maternal mortality
+
+== CONSISTENCY ==
+Series codes: ['SH_STA_MORT']
+Units used: ['PER_100000_LIVE_BIRTHS']
+Reporting types: {'G': 5640} (G = global estimates)
+Years that are not whole numbers: 0
+Duplicate area-year rows: 0
+Codes used with more than one name: 0
+M49 codes stored without leading zeros (e.g. '4' instead of '004'): 46 of 235 codes
+Values outside their own lower-upper bounds: 0 of 5640 rows with bounds

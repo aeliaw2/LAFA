@@ -1,0 +1,37 @@
+# Data Dictionary
+
+One table per data file. Blank cells in the CSV files mean the value is missing in the source; we never fill them in.
+
+## `data/cleaned/faostat_undernourishment.csv`
+
+One row per country and 3-year window (4,872 rows). Produced by [`scripts/clean_faostat.py`](../scripts/clean_faostat.py).
+
+| Column | Type | Description | Example |
+|---|---|---|---|
+| `iso3` | text | ISO 3166-1 alpha-3 country code, converted from FAOSTAT's M49 code | `AFG` |
+| `country` | text | Country name as published by FAOSTAT | `Afghanistan` |
+| `window` | text | 3-year period the value averages | `2009-2011` |
+| `year` | integer | Middle year of the window, used to join with the annual datasets | `2010` |
+| `undernourishment_pct` | decimal (%) | Prevalence of undernourishment: share of the population without enough dietary energy, 3-year average. Blank if missing in FAOSTAT | `45.8` |
+| `below_2_5` | true/false | True if FAOSTAT reported "<2.5"; the value is then stored as 2.5, an upper limit | `False` |
+
+## `data/cleaned/sdg_maternal_mortality.csv`
+
+One row per country and year (4,680 rows: 195 countries × 24 years, 2000–2023). A country-year missing from the source would have no row; in the current download none are missing. Produced by [`scripts/clean_sdg.py`](../scripts/clean_sdg.py).
+
+| Column | Type | Description | Example |
+|---|---|---|---|
+| `iso3` | text | ISO 3166-1 alpha-3 country code, converted from the SDG database's M49 code | `SSD` |
+| `country` | text | Country name as published in the SDG database | `South Sudan` |
+| `year` | integer | Calendar year of the estimate | `2017` |
+| `mmr` | decimal | Maternal mortality ratio: maternal deaths per 100,000 live births (modelled estimate). Blank if the source value was not a number | `1661.52114` |
+| `mmr_lower` | decimal | Lower bound of the estimate's uncertainty range, same unit as `mmr` | — |
+| `mmr_upper` | decimal | Upper bound of the estimate's uncertainty range, same unit as `mmr` | — |
+
+## `data/cleaned/wdi_gdp_per_capita.csv`
+
+<!-- Owner: Olusegun -->
+
+## `data/integrated/integrated.csv`
+
+<!-- Owner: Shannon. Note: integrate.py names the new columns maternal_mortality and maternal_mortality_n_years. -->
