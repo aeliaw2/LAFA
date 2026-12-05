@@ -15,13 +15,26 @@ Delete these comments before the final release.
 <!-- Each person writes their own bullet: name, then what you did (this doubles as our contribution statement). -->
 
 - **Abigail Liaw**: FAOSTAT and UN SDG data pipelines (acquisition, quality assessment, cleaning), project coordination, README editing.
-- **Hamza Ahmed**:
+- **Hamza Ahmed**: Developed the Python data analysis script, generated visualizations examining relationships between GDP per capita, undernourishment, and maternal mortality, and wrote the Summary, Findings, and Challenges sections of the final README.
 - **Olusegun Fajinmi**:
 - **Shannon Ahn**:
 
 ## Summary
 
 <!-- Owner: Hamza. 500–600 words. Motivation, research questions, approach, the data lifecycle model we follow (Data Science Pipeline), and the main findings. Write this last. -->
+Our project examines how economic development and food insecurity are associated with maternal mortality across countries. We wanted to understand whether countries with higher GDP per capita tend to have lower maternal mortality rates, whether countries experiencing more undernourishment tend to have higher maternal mortality, and how these indicators have changed over time. These questions are important because economic conditions and access to food can be closely related to very serious health outcomes. Our goal was to identify patterns in the available data rather than prove that one factor directly causes another.
+
+Throughout our project, We used three datasets from reliable international organizations. The World Bank's World Development Indicators provided GDP per capita in current US dollars. FAOSTAT's Suite of Food Security Indicators provided the prevalence of undernourishment, which measures the percentage of the population without sufficient dietary energy. The United Nations Global SDG Database provided maternal mortality ratios, measured as maternal deaths per 100,000 live births. Together, these datasets allowed us to compare economic development, food insecurity, and maternal health across countries.
+
+A major focus of our project was preparing and combining these datasets. Since each source uses different formats, country identifiers, and reporting periods, we needed to clean and standardize the information before analyzing it. We converted country identifiers into ISO3 codes, removed regional groups that could cause inconsistencies, and kept missing values blank rather than filling them with assumptions. FAOSTAT also reports undernourishment in three-year averages, so we calculated corresponding averages for the annual GDP and maternal mortality data. We tracked how many years contributed to each average to identify incomplete observations.
+
+After integration, our final dataset contained 4,872 records representing 203 countries across 24 three-year reporting periods. Of these records, 3,915 contained values for all three indicators. We assessed data quality by checking accuracy, completeness, timeliness, and consistency. The assessment found no duplicate country-year records, negative indicator values, or unrecognized ISO3 country codes.
+
+Our analysis used Python to generate scatterplots and calculate Pearson and Spearman correlations between the indicators. GDP per capita had a negative relationship with undernourishment (Pearson correlation of -0.416) and maternal mortality (-0.378). Undernourishment had a positive relationship with maternal mortality (0.643). These results suggest that countries with higher incomes generally experience lower levels of food insecurity and maternal mortality, while countries with greater food insecurity often experience higher maternal mortality.
+
+However, our results have several limitations. Some countries had missing observations, and the latest reporting periods did not contain complete maternal mortality data. Additionally, the same countries appeared across multiple overlapping periods, meaning observations were not fully independent. Our analysis identifies associations but does not establish direct relationships.
+
+Overall, our project demonstrates how data from multiple sources can be cleaned, standardized, and integrated to investigate important global issues. By documenting each step and creating a reproducible Python workflow, we aimed to make our analysis transparent and reliable. Our findings highlight meaningful relationships between economic development, food security, and maternal health while focussing on proper data curation.
 
 ## Data profile
 
@@ -144,6 +157,39 @@ Full results: [`reports/sdg_quality.txt`](reports/sdg_quality.txt), produced by 
 ## Findings
 
 <!-- Owner: Hamza. ~500 words. Numeric results (e.g., correlations) and at least one visualization embedded from figures/, e.g. ![GDP vs maternal mortality](figures/gdp_vs_mmr.png). -->
+
+After cleaning and integrating our three datasets, we analyzed the relationships between GDP per capita, undernourishment, and maternal mortality across countries. Our final dataset contained 4,872 records from 203 countries, with 3,915 records containing complete information for all three indicators. We used Python to generate three scatterplots and calculate Pearson and Spearman correlations. Pearson correlation measures the strength of a linear relationship, while Spearman correlation measures how consistently two variables move together in rank order.
+
+GDP per Capita and Undernourishment
+
+Our first analysis examined whether countries with higher GDP per capita tend to experience less undernourishment. Using 3,963 paired observations, we found a Pearson correlation of -0.416 and a Spearman correlation of -0.813. These results indicate a negative relationship between economic development and food insecurity.
+
+Countries with higher GDP per capita generally had lower percentages of undernourished populations. However, the relationship was not perfectly linear, suggesting that economic development alone does not explain differences in food security. Other factors, such as food distribution, agricultural conditions, and government policies, may also influence undernourishment.
+
+
+
+GDP per Capita and Maternal Mortality
+
+Our second analysis compared GDP per capita with maternal mortality ratios. Using 4,549 paired observations, we found a Pearson correlation of -0.378 and a Spearman correlation of -0.808.
+
+These results suggest that higher-income countries generally experience lower maternal mortality rates. Countries with greater economic resources may have better access to health care, medical facilities, and maternal health services. However, our analysis did not directly measure these factors, so we cannot determine whether they explain the observed relationship. The differences between countries also show that income is not the only factor associated with maternal mortality.
+
+
+
+Undernourishment and Maternal Mortality
+
+Our third analysis examined the relationship between undernourishment and maternal mortality. Using 3,942 paired observations, we found a Pearson correlation of 0.643 and a Spearman correlation of 0.821.
+
+This was the strongest positive relationship among our comparisons. Countries experiencing higher levels of undernourishment generally also experienced higher maternal mortality ratios. This suggests that food insecurity and maternal health outcomes are closely related to one another. However, other conditions, including economic inequality and access to health care, could influence both indicators.
+
+
+
+Overall Findings
+
+Overall, our findings support the general patterns we expected to observe. GDP per capita was negatively associated with both undernourishment and maternal mortality, while undernourishment was positively associated with maternal mortality.
+
+We also identified important limitations in the data. Approximately 17.6% of undernourishment values, 3.2% of GDP values, and 4.9% of maternal mortality values were missing. Some reporting periods also contained incomplete annual observations. Additionally, countries appeared in multiple overlapping three-year windows, meaning the observations were not entirely independent of one another.
+
 
 ## Future work
 
