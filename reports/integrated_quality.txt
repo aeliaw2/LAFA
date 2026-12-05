@@ -1,0 +1,36 @@
+POST-INTEGRATION QUALITY: 4872 rows, 203 countries
+
+== ACCURACY ==
+undernourishment_pct: min 2.50, max 72.50, negatives: 0
+gdp_per_capita: min 114.95, max 139421.49, negatives: 0
+mmr: min 0.11, max 1586.29, negatives: 0
+gdp_per_capita_n_years outside 0-3: 0
+mmr_n_years outside 0-3: 0
+
+== COMPLETENESS ==
+Percent missing per column:
+iso3                       0.0
+country                    0.0
+window                     0.0
+year                       0.0
+undernourishment_pct      17.6
+below_2_5                  0.0
+gdp_per_capita             3.2
+gdp_per_capita_n_years     0.0
+mmr                        4.9
+mmr_n_years                0.0
+Rows with every indicator: 3915 of 4872 (80.4%)
+Countries with at least one complete row: 164
+
+== TIMELINESS ==
+Windows: 2000-2002 to 2023-2025
+Latest middle year with a undernourishment_pct value: 2024
+Latest middle year with a gdp_per_capita value: 2024
+Latest middle year with a mmr value: 2024
+
+== CONSISTENCY ==
+Duplicate iso3-year rows: 0
+Codes pycountry does not recognize: []
+Codes with more than one country name: 0
+gdp_per_capita: rows where blank value and n_years=0 disagree: 0
+mmr: rows where blank value and n_years=0 disagree: 0

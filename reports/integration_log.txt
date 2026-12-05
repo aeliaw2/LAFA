@@ -1,0 +1,34 @@
+FAOSTAT: 4872 rows, 203 countries
+
+gdp_per_capita: 5642 rows, 217 countries, 0 duplicate country-year rows
+gdp_per_capita: in FAOSTAT only (4): ['COK', 'NIU', 'TKL', 'TWN']
+gdp_per_capita: in this dataset only (18): ['ABW', 'CHI', 'CUW', 'CYM', 'FRO', 'GIB', 'GUM', 'IMN', 'LIE', 'MAF', 'MCO', 'MNP', 'SMR', 'SXM', 'TCA', 'VGB', 'VIR', 'XKX']
+gdp_per_capita: rows by number of years averaged:
+gdp_per_capita_n_years
+0     156
+1       9
+2      16
+3    4691
+
+mmr: 4680 rows, 195 countries, 0 duplicate country-year rows
+mmr: in FAOSTAT only (10): ['ASM', 'BMU', 'GRL', 'HKG', 'MAC', 'NCL', 'NIU', 'PYF', 'TKL', 'TWN']
+mmr: in this dataset only (2): ['MCO', 'SMR']
+mmr: rows by number of years averaged:
+mmr_n_years
+0     240
+1     193
+2     193
+3    4246
+
+Wrote data/integrated/integrated.csv: 4872 rows
+Percent missing per column:
+iso3                       0.0
+country                    0.0
+window                     0.0
+year                       0.0
+undernourishment_pct      17.6
+below_2_5                  0.0
+gdp_per_capita             3.2
+gdp_per_capita_n_years     0.0
+mmr                        4.9
+mmr_n_years                0.0
