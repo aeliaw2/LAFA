@@ -187,7 +187,7 @@ flowchart LR
 
 After cleaning and integrating our three datasets, we analyzed the relationships between GDP per capita, undernourishment, and maternal mortality across countries. Our final dataset contained 4,872 records from 203 countries, with 3,915 records containing complete information for all three indicators. We used Python to generate three scatterplots and calculate Pearson and Spearman correlations. Pearson correlation measures the strength of a linear relationship, while Spearman correlation measures how consistently two variables move together in rank order.
 
-GDP per Capita and Undernourishment
+**GDP per Capita and Undernourishment**
 
 Our first analysis examined whether countries with higher GDP per capita tend to experience less undernourishment. Using 3,963 paired observations, we found a Pearson correlation of -0.416 and a Spearman correlation of -0.813. These results indicate a negative relationship between economic development and food insecurity.
 
@@ -195,7 +195,7 @@ Countries with higher GDP per capita generally had lower percentages of undernou
 
 
 
-GDP per Capita and Maternal Mortality
+**GDP per Capita and Maternal Mortality**
 
 Our second analysis compared GDP per capita with maternal mortality ratios. Using 4,549 paired observations, we found a Pearson correlation of -0.378 and a Spearman correlation of -0.808.
 
@@ -203,7 +203,7 @@ These results suggest that higher-income countries generally experience lower ma
 
 
 
-Undernourishment and Maternal Mortality
+**Undernourishment and Maternal Mortality**
 
 Our third analysis examined the relationship between undernourishment and maternal mortality. Using 3,942 paired observations, we found a Pearson correlation of 0.643 and a Spearman correlation of 0.821.
 
@@ -211,7 +211,7 @@ This was the strongest positive relationship among our comparisons. Countries ex
 
 
 
-Overall Findings
+**Overall Findings**
 
 Overall, our findings support the general patterns we expected to observe. GDP per capita was negatively associated with both undernourishment and maternal mortality, while undernourishment was positively associated with maternal mortality.
 
