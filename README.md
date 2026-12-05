@@ -22,6 +22,19 @@ Delete these comments before the final release.
 ## Summary
 
 <!-- Owner: Hamza. 500–600 words. Motivation, research questions, approach, the data lifecycle model we follow (Data Science Pipeline), and the main findings. Write this last. -->
+Our project examines how economic development and food insecurity are associated with maternal mortality across countries. We wanted to understand whether countries with higher GDP per capita tend to have lower maternal mortality rates, whether countries experiencing more undernourishment tend to have higher maternal mortality, and how these indicators have changed over time. These questions are important because economic conditions and access to food can be closely related to very serious health outcomes. Our goal was to identify patterns in the available data rather than prove that one factor directly causes another.
+
+Throughout our project, We used three datasets from reliable international organizations. The World Bank's World Development Indicators provided GDP per capita in current US dollars. FAOSTAT's Suite of Food Security Indicators provided the prevalence of undernourishment, which measures the percentage of the population without sufficient dietary energy. The United Nations Global SDG Database provided maternal mortality ratios, measured as maternal deaths per 100,000 live births. Together, these datasets allowed us to compare economic development, food insecurity, and maternal health across countries.
+
+A major focus of our project was preparing and combining these datasets. Since each source uses different formats, country identifiers, and reporting periods, we needed to clean and standardize the information before analyzing it. We converted country identifiers into ISO3 codes, removed regional groups that could cause inconsistencies, and kept missing values blank rather than filling them with assumptions. FAOSTAT also reports undernourishment in three-year averages, so we calculated corresponding averages for the annual GDP and maternal mortality data. We tracked how many years contributed to each average to identify incomplete observations.
+
+After integration, our final dataset contained 4,872 records representing 203 countries across 24 three-year reporting periods. Of these records, 3,915 contained values for all three indicators. We assessed data quality by checking accuracy, completeness, timeliness, and consistency. The assessment found no duplicate country-year records, negative indicator values, or unrecognized ISO3 country codes.
+
+Our analysis used Python to generate scatterplots and calculate Pearson and Spearman correlations between the indicators. GDP per capita had a negative relationship with undernourishment (Pearson correlation of -0.416) and maternal mortality (-0.378). Undernourishment had a positive relationship with maternal mortality (0.643). These results suggest that countries with higher incomes generally experience lower levels of food insecurity and maternal mortality, while countries with greater food insecurity often experience higher maternal mortality.
+
+However, our results have several limitations. Some countries had missing observations, and the latest reporting periods did not contain complete maternal mortality data. Additionally, the same countries appeared across multiple overlapping periods, meaning observations were not fully independent. Our analysis identifies associations but does not establish direct relationships.
+
+Overall, our project demonstrates how data from multiple sources can be cleaned, standardized, and integrated to investigate important global issues. By documenting each step and creating a reproducible Python workflow, we aimed to make our analysis transparent and reliable. Our findings highlight meaningful relationships between economic development, food security, and maternal health while focussing on proper data curation.
 
 ## Data profile
 
