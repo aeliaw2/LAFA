@@ -280,9 +280,6 @@ Overall, these challenges demonstrated the importance of data quality, consisten
 
 <!-- Owner: Olusegun. Exact steps from a fresh clone: git clone, check out the final-project release, Python version, pip install -r requirements.txt, bash run_all.sh, and which outputs to expect where. Mention that the SDG and WDI downloads need internet access. -->
 
-## Reproducing
-
-<!-- Owner: Olusegun. Exact steps from a fresh clone: git clone, check out the final-project release, Python version, pip install -r requirements.txt, bash run_all.sh, and which outputs to expect where. Mention that the SDG and WDI downloads need internet access. -->
 
 ## References
 
