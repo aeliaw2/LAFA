@@ -238,8 +238,6 @@ We also identified important limitations in the data. Approximately 17.6% of und
 
 <!-- Owner: Hamza. ~500 words. The main challenges and how we handled them. -->
 
-## Challenges
-
 Throughout our project, we encountered several challenges related to collecting, cleaning, and integrating data from three different international organizations. Although the datasets contained information relevant to our research questions, differences in their formats, country identifiers, reporting periods, and missing values made the integration process more complicated than expected.
 
 **Different Country Identifiers**
