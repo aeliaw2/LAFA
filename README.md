@@ -158,6 +158,39 @@ Full results: [`reports/sdg_quality.txt`](reports/sdg_quality.txt), produced by 
 
 <!-- Owner: Hamza. ~500 words. Numeric results (e.g., correlations) and at least one visualization embedded from figures/, e.g. ![GDP vs maternal mortality](figures/gdp_vs_mmr.png). -->
 
+After cleaning and integrating our three datasets, we analyzed the relationships between GDP per capita, undernourishment, and maternal mortality across countries. Our final dataset contained 4,872 records from 203 countries, with 3,915 records containing complete information for all three indicators. We used Python to generate three scatterplots and calculate Pearson and Spearman correlations. Pearson correlation measures the strength of a linear relationship, while Spearman correlation measures how consistently two variables move together in rank order.
+
+GDP per Capita and Undernourishment
+
+Our first analysis examined whether countries with higher GDP per capita tend to experience less undernourishment. Using 3,963 paired observations, we found a Pearson correlation of -0.416 and a Spearman correlation of -0.813. These results indicate a negative relationship between economic development and food insecurity.
+
+Countries with higher GDP per capita generally had lower percentages of undernourished populations. However, the relationship was not perfectly linear, suggesting that economic development alone does not explain differences in food security. Other factors, such as food distribution, agricultural conditions, and government policies, may also influence undernourishment.
+
+
+
+GDP per Capita and Maternal Mortality
+
+Our second analysis compared GDP per capita with maternal mortality ratios. Using 4,549 paired observations, we found a Pearson correlation of -0.378 and a Spearman correlation of -0.808.
+
+These results suggest that higher-income countries generally experience lower maternal mortality rates. Countries with greater economic resources may have better access to health care, medical facilities, and maternal health services. However, our analysis did not directly measure these factors, so we cannot determine whether they explain the observed relationship. The differences between countries also show that income is not the only factor associated with maternal mortality.
+
+
+
+Undernourishment and Maternal Mortality
+
+Our third analysis examined the relationship between undernourishment and maternal mortality. Using 3,942 paired observations, we found a Pearson correlation of 0.643 and a Spearman correlation of 0.821.
+
+This was the strongest positive relationship among our comparisons. Countries experiencing higher levels of undernourishment generally also experienced higher maternal mortality ratios. This suggests that food insecurity and maternal health outcomes are closely related to one another. However, other conditions, including economic inequality and access to health care, could influence both indicators.
+
+
+
+Overall Findings
+
+Overall, our findings support the general patterns we expected to observe. GDP per capita was negatively associated with both undernourishment and maternal mortality, while undernourishment was positively associated with maternal mortality.
+
+We also identified important limitations in the data. Approximately 17.6% of undernourishment values, 3.2% of GDP values, and 4.9% of maternal mortality values were missing. Some reporting periods also contained incomplete annual observations. Additionally, countries appeared in multiple overlapping three-year windows, meaning the observations were not entirely independent of one another.
+
+
 ## Future work
 
 <!-- Owner: Shannon. 500–1,000 words. Lessons learned and possible future work. -->
