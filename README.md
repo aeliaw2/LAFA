@@ -15,7 +15,7 @@ Delete these comments before the final release.
 <!-- Each person writes their own bullet: name, then what you did (this doubles as our contribution statement). -->
 
 - **Abigail Liaw**: FAOSTAT and UN SDG data pipelines (acquisition, quality assessment, cleaning), project coordination, README editing.
-- **Hamza Ahmed**:
+- **Hamza Ahmed**: Developed the Python data analysis script, generated visualizations examining relationships between GDP per capita, undernourishment, and maternal mortality, and wrote the Summary, Findings, and Challenges sections of the final README.
 - **Olusegun Fajinmi**:
 - **Shannon Ahn**:
 
