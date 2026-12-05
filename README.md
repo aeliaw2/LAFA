@@ -238,6 +238,50 @@ We also identified important limitations in the data. Approximately 17.6% of und
 
 <!-- Owner: Hamza. ~500 words. The main challenges and how we handled them. -->
 
+## Challenges
+
+Throughout our project, we encountered several challenges related to collecting, cleaning, and integrating data from three different international organizations. Although the datasets contained information relevant to our research questions, differences in their formats, country identifiers, reporting periods, and missing values made the integration process more complicated than expected.
+
+**Different Country Identifiers**
+
+One of our first challenges was matching countries across the datasets. The original United Nations maternal mortality dataset used internal geographic identifiers without country names, making it difficult to connect the data with the World Bank and FAOSTAT datasets.
+
+To address this issue, we obtained a new version of the UN dataset containing standard country identifiers and names. We then standardized the country codes into ISO3 format. We also discovered that FAOSTAT's combined China category included multiple geographic areas, so we used the separate mainland China entry to maintain consistency.
+
+**Large Dataset Files**
+
+Another challenge involved the size of the World Bank dataset. The original World Development Indicators download was approximately 198 MB, which exceeded the GitHub file size limit specified in our project requirements.
+
+Instead of downloading the entire dataset, we modified our acquisition process to download only the GDP per capita indicator. This reduced the file size and made it easier to store the data in GitHub while still providing the information needed for our research.
+
+**Non-Numeric and Missing Values**
+
+FAOSTAT presented another challenge because some undernourishment values were recorded as "<2.5" rather than exact numbers. These values could not be used directly in numerical calculations.
+
+We addressed this by storing the values as 2.5 and adding a flag column to identify observations originally reported as below 2.5%. This allowed us to retain the information without treating the reported threshold as an exact measurement.
+
+Missing data also presented difficulties. Our integrated dataset contained 4,872 records, but only 3,915 had complete values for all three indicators. Instead of filling missing observations with assumptions, we preserved them as missing and documented their frequency.
+
+**Differences in Reporting Periods**
+
+One of the most significant challenges was aligning the time periods across datasets. FAOSTAT reports undernourishment using three-year averages, while the World Bank and United Nations report annual observations.
+
+To make the datasets comparable, we assigned each FAOSTAT window its middle year and calculated three-year averages for the corresponding GDP and maternal mortality observations. We also created columns recording how many annual values contributed to each average.
+
+This was especially important because the maternal mortality dataset only contained annual observations through 2023. As a result, some of the latest reporting windows contained incomplete averages.
+
+**Reproducibility**
+
+We also needed to make sure our project could be reproduced by someone unfamiliar with our work. This required organizing our code into separate Python scripts for acquisition, quality assessment, cleaning, integration, and analysis. We documented our process and used consistent file paths so the workflow could be executed from the project repository.
+
+**Takeaways**
+
+Overall, these challenges demonstrated the importance of data quality, consistent formatting, and clear documentation. Addressing these issues helped us create a more reliable integrated dataset and better understand the limitations of our final analysis.
+
+## Reproducing
+
+<!-- Owner: Olusegun. Exact steps from a fresh clone: git clone, check out the final-project release, Python version, pip install -r requirements.txt, bash run_all.sh, and which outputs to expect where. Mention that the SDG and WDI downloads need internet access. -->
+
 ## Reproducing
 
 <!-- Owner: Olusegun. Exact steps from a fresh clone: git clone, check out the final-project release, Python version, pip install -r requirements.txt, bash run_all.sh, and which outputs to expect where. Mention that the SDG and WDI downloads need internet access. -->
