@@ -17,7 +17,7 @@ Delete these comments before the final release.
 - **Abigail Liaw**: FAOSTAT and UN SDG data pipelines (acquisition, quality assessment, cleaning), project coordination, README editing.
 - **Hamza Ahmed**: Developed the Python data analysis script, generated visualizations examining relationships between GDP per capita, undernourishment, and maternal mortality, and wrote the Summary, Findings, and Challenges sections of the final README.
 - **Olusegun Fajinmi**:
-- **Shannon Ahn**:
+- **Shannon Ahn**: Shared country-code helper; integration of the datasets with 3-year averages and n_years tracking; post-integration quality assessment; integration diagram and integrated-table data dictionary entries
 
 ## Summary
 
@@ -108,12 +108,21 @@ Full results: [`reports/sdg_quality.txt`](reports/sdg_quality.txt), produced by 
 
 #### Why integration is feasible
 
-<!-- Owner: Shannon. Shared keys (ISO3 after conversion, year/window), overlapping years, how many countries are in all three. -->
+The three datasets describe the same entities (countries) over overlapping periods, so they can be joined on country and year.
+
+- **Country key:** All three can be expressed as ISO3 codes. FAOSTAT's M49 codes and the UN SDG M49 codes convert with `pycountry` through the shared helper [`scripts/country_codes.py`](scripts/country_codes.py), and the World Bank file already uses ISO3.
+- **Time key:** FAOSTAT reports 3-year averages, while WDI and the UN SDG data are annual. We label each FAOSTAT window with its middle year and average the annual data over the same three years.
+- **Overlap:** The three sources share the windows from 2000–2002 to 2023–2025. The cleaned WDI file covers 2000–2025 and the cleaned SDG file covers 2000–2023, so the last two windows rest on fewer SDG years. 192 of FAOSTAT's 203 countries appear in all three datasets. The other 11 are small states and territories (for example Taiwan, Greenland and Bermuda). 
 
 ### After integration
 
-<!-- Owner: Shannon. Summarize reports/integrated_quality.txt: the four dimensions, plus evidence that the join worked (match rates, unmatched countries, n_years). -->
+[`scripts/assess_integrated.py`](scripts/assess_integrated.py) repeats the four quality checks on [`data/integrated/integrated.csv`](data/integrated/integrated.csv). Full results: [`reports/integrated_quality.txt`](reports/integrated_quality.txt). The join log is in [`reports/integration_log.txt`](reports/integration_log.txt).
 
+- **Accuracy:** No values are negative. Undernourishment ranges from 2.5% to 72.5%, GDP per capita from $114.95 to $139,421.49, and maternal mortality from 0.11 to 1,586.29 deaths per 100,000 live births. The Cook Islands has by far the lowest maternal mortality (about 0.1 to 0.3, while the next lowest country, Poland, averages about 3.1). We confirmed the cleaned values match the source, so we kept them but treat the Cook Islands as a possible outlier. Every `n_years` value is between 0 and 3.
+- **Completeness:** The table still has 4,872 rows, so the join added and removed none. Missing values: 17.6% for undernourishment, 3.2% for GDP and 4.9% for maternal mortality. 3,915 rows (80.4%) have all three indicators, covering 164 of 203 countries. Four countries have no WDI data (Cook Islands, Niue, Tokelau, Taiwan) and ten have no SDG data (American Samoa, Bermuda, Greenland, Hong Kong, Macao, New Caledonia, Niue, French Polynesia, Tokelau, Taiwan). Eighteen WDI areas and two SDG areas (Monaco, San Marino) are not in FAOSTAT, so the join leaves them out.
+- **Timeliness:** The windows run from 2000–2002 to 2023–2025. The SDG data ends in 2023, so the 2022–2024 window averages two years of maternal mortality and the 2023–2025 window averages one. Most rows average all three years (96.3% for GDP, 87.2% for maternal mortality).
+- **Consistency:** There are no duplicate country-year rows, every ISO3 code is valid, each code has one country name, and a value is blank exactly when its `n_years` is 0.
+  
 ## Data cleaning
 
 <!-- Whole section: max 1,000 words. Each operation and the quality issue it fixes. -->
@@ -152,7 +161,25 @@ Full results: [`reports/sdg_quality.txt`](reports/sdg_quality.txt), produced by 
 
 ### Integration
 
-<!-- Owner: Shannon. How the cleaned datasets are joined: ISO3 + middle year, 3-year averages of annual data, n_years columns, left join onto FAOSTAT's grid. Link scripts/integrate.py, data/integrated/integrated.csv and the integration diagram. -->
+We combined the three cleaned datasets into one table with [`scripts/integrate.py`](scripts/integrate.py). It reads the [FAOSTAT](data/cleaned/faostat_undernourishment.csv), [WDI](data/cleaned/wdi_gdp_per_capita.csv) and [UN SDG](data/cleaned/sdg_maternal_mortality.csv) files and writes [`data/integrated/integrated.csv`](data/integrated/integrated.csv). Everything it finds along the way is saved in [`reports/integration_log.txt`](reports/integration_log.txt).
+
+```mermaid
+flowchart LR
+    F["faostat_undernourishment.csv<br/>iso3, window, year, undernourishment_pct"] --> J
+    W["wdi_gdp_per_capita.csv<br/>iso3, year, gdp_per_capita"] --> A1["3-year average<br/>+ gdp_per_capita_n_years"] --> J
+    S["sdg_maternal_mortality.csv<br/>iso3, year, mmr"] --> A2["3-year average<br/>+ mmr_n_years"] --> J
+    J{{"Left join on iso3 + year<br/>FAOSTAT defines the grid"}} --> I["integrated.csv<br/>one row per country per window"]
+```
+
+**How we match the data.** Each row in the final table is one country in one FAOSTAT window, identified by its ISO3 code and the window's middle year (for example, 2009–2011 becomes 2010). This works because all three datasets use ISO3 codes after cleaning, and the middle year gives us a shared time key.
+
+**How we handle the years.** FAOSTAT reports 3-year averages, but GDP and maternal mortality are reported one year at a time. For each window, we average the annual values from the same three years. We also add two columns, `gdp_per_capita_n_years` and `mmr_n_years`, that show how many of those three years actually had data (0 to 3). That way, an average built from only one or two years is easy to spot. This matters most for maternal mortality, which ends in 2023, so the last two windows rest on fewer years.
+
+**Why a left join.** We join the averaged data onto FAOSTAT's 4,872 country-window rows, so FAOSTAT sets the grid. We chose this over an outer join because an outer join would add years like 1960 that don't belong to any FAOSTAT window. The row count stayed at 4,872 after joining, which tells us nothing was lost or duplicated.
+
+**Missing data and unmatched countries.** We never fill in or estimate missing values. They stay blank, and the `n_years` column records the gap. Countries that appear in only one dataset aren't silently dropped either. The log lists them: four FAOSTAT countries have no WDI data, ten have no SDG data, and 18 WDI areas and 2 SDG areas aren't in FAOSTAT. Before averaging, the script also counts duplicate country-year rows in each input and writes the count to the log (it was 0 for both).
+
+**Country codes.** The shared helper [`scripts/country_codes.py`](scripts/country_codes.py) holds our country-code rules, including the special case for China: FAOSTAT's combined "China" is excluded and "China, mainland" maps to CHN. This keeps China from being matched to the wrong entity. The output columns are described in [`docs/data_dictionary.md`](docs/data_dictionary.md).
 
 ## Findings
 
@@ -193,7 +220,19 @@ We also identified important limitations in the data. Approximately 17.6% of und
 
 ## Future work
 
-<!-- Owner: Shannon. 500–1,000 words. Lessons learned and possible future work. -->
+**Lessons learned.** The hardest part of this project wasn't the analysis, it was getting three datasets from different sources to line up. Small details mattered a lot. FAOSTAT's combined "China" would have matched the wrong country, and its 3-year windows meant we had to decide how to handle annual data before we could compare anything. Keeping `n_years` columns and leaving gaps blank worked better than filling them in, because we can always see how much each value is based on. Flagging the `<2.5` values instead of blanking them kept many low-hunger countries in the data. Agreeing on column names early (`iso3`, `year`) and writing one script per step let us work in parallel and put everything together later. We also learned to check our assumptions: we thought the SDG data ended in 2020, but it actually runs to 2023.
+
+**Limitations.** This is an observational, country-level analysis, so it can show associations but not that income or undernourishment causes changes in maternal mortality. GDP and undernourishment are national averages that hide differences within a country. Both undernourishment and maternal mortality are modelled estimates, and the maternal mortality ones are less certain where death registration is weak. Averaging three years smooths out short-term changes. Countries with no data, mostly small islands and territories, are left out, so our results may not apply to them. The Cook Islands is also an extreme outlier in maternal mortality and could affect the results.
+
+**Future work.**
+- **Add more indicators.** Health spending, female education, skilled birth attendance and poverty would help separate the effects of income and food insecurity.
+- **Try panel methods.** Models with country fixed effects would use only change over time within each country, and lagged predictors could test whether undernourishment or GDP today relates to maternal mortality later.
+- **Use the uncertainty bounds.** The cleaned SDG file has `mmr_lower` and `mmr_upper`, but we didn't carry them into the integrated table. Using them would let us weight by uncertainty and check whether outliers like the Cook Islands change the results.
+- **Test the `<2.5` choice.** We store these values as 2.5. A censored-data model, or a check using values between 0 and 2.5, would show whether that matters.
+- **Handle missing data more carefully.** Multiple imputation, or using `n_years` as a weight or filter, would show how sensitive the results are to incomplete windows.
+- **Cover more countries.** Finding other sources for places that didn't match (Taiwan, Kosovo, the Channel Islands) would add countries, and newer SDG releases would extend the overlap with FAOSTAT.
+- **Add automated tests.** Simple checks, such as the row count staying at 4,872 and keys staying unique, would make the pipeline easier to maintain when sources update.
+
 
 ## Challenges
 
