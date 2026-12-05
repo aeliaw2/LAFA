@@ -34,4 +34,19 @@ One row per country and year (4,680 rows: 195 countries × 24 years, 2000–2023
 
 ## `data/integrated/integrated.csv`
 
-<!-- Owner: Shannon. Note: integrate.py names the new columns maternal_mortality and maternal_mortality_n_years. -->
+One row per country and FAOSTAT 3-year window (4,872 rows), built by left-joining the other two datasets onto the FAOSTAT table on `iso3` and `year`. Produced by [`scripts/integrate.py`](../scripts/integrate.py). Blank cells mean no annual value was available in any of the window's three years.
+
+| Column | Type | Description | Example |
+|---|---|---|---|
+| `iso3` | text | ISO 3166-1 alpha-3 country code. Join key, together with `year` | `AFG` |
+| `country` | text | Country name as published by FAOSTAT | `Afghanistan` |
+| `window` | text | FAOSTAT 3-year period | `2000-2002` |
+| `year` | integer | Middle year of the window. Join key, together with `iso3` | `2001` |
+| `undernourishment_pct` | decimal (%) | Prevalence of undernourishment, 3-year average from FAOSTAT. Blank if missing | `45.8` |
+| `below_2_5` | true/false | True if FAOSTAT reported "<2.5"; the value is then stored as 2.5 | `False` |
+| `gdp_per_capita` | decimal (current US$) | Mean of the annual World Bank GDP per capita values over the window's three years. Blank if no year had a value | `164.20` |
+| `gdp_per_capita_n_years` | integer (0–3) | How many of the three years had a GDP value. 0 means `gdp_per_capita` is blank | `3` |
+| `mmr` | decimal | Mean of the annual maternal mortality ratio (deaths per 100,000 live births) over the window's three years. Blank if no year had a value | `1315.03917` |
+| `mmr_n_years` | integer (0–3) | How many of the three years had an `mmr` value. 0 means `mmr` is blank. The 2022–2024 window can have at most 2 and the 2023–2025 window at most 1, because the SDG data ends in 2023 | `3` |
+
+The SDG uncertainty bounds (`mmr_lower`, `mmr_upper`) are not carried into this table.
