@@ -15,7 +15,7 @@ Delete these comments before the final release.
 <!-- Each person writes their own bullet: name, then what you did (this doubles as our contribution statement). -->
 
 - **Abigail Liaw**: FAOSTAT and UN SDG data pipelines (acquisition, quality assessment, cleaning), project coordination, README editing.
-- **Hamza Ahmed**: Developed the Python data analysis script, generated visualizations examining relationships between GDP per capita, undernourishment, and maternal mortality, and wrote the Summary, Findings, and Challenges sections of the final README.
+- **Hamza Ahmed**: Developed the Python data analysis script, generated visualizations examining relationships between GDP per capita, undernourishment, and maternal mortality, and wrote the Summary, Findings, and Challenges sections of this file.
 - **Olusegun Fajinmi**: Worked on the World Bank WDI data pipeline (acquisition, quality assessment, cleaning), the run-all script and requirements file, the ethical and legal, workflow and reproducibility, and timeline sections of the project plan, and the Storage and organization, Reproducing and References sections of this README.
 - **Shannon Ahn**: Shared country-code helper; integration of the datasets with 3-year averages and n_years tracking; post-integration quality assessment; integration diagram and integrated-table data dictionary entries
 
