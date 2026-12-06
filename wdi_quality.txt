@@ -1,0 +1,25 @@
+WDI GDP per capita (current US$) - pre-integration quality assessment
+Rows downloaded: 6916
+Areas: 261 codes (217 countries, 44 regional or income groups)
+
+ACCURACY
+  Country rows with a number: 5428
+  Minimum: 109.59  Maximum: 288,001.57  Median: 5,569.17
+  Zero or negative values: 0
+  Non-numeric values: 0
+
+COMPLETENESS
+  Missing values (country rows): 3.8%
+  Countries with no values at all: 3
+  Countries with a value per year: min 186, max 214
+
+TIMELINESS
+  Years covered: 2000 to 2025
+  Countries with a value in the latest year (2025): 186
+
+CONSISTENCY
+  Unit: current US$ (one indicator, NY.GDP.PCAP.CD)
+  Year format all 4 digits: True
+  Duplicate country-year rows: 0
+  Rows with no ISO3 code: 130
+  Regional or income group rows to remove in cleaning: 1274

@@ -1,0 +1,12 @@
+# Python 3.10 or newer. After a clean run, replace each >= with == and the exact
+# version from `pip freeze` so the versions are pinned.
+pandas>=2.0
+numpy>=1.24
+matplotlib>=3.7
+requests>=2.31
+pycountry>=22.3
+
+# Data sources (downloaded by the scripts, not installed with pip):
+#   FAOSTAT Suite of Food Security Indicators - https://www.fao.org/faostat/en/#data/FS
+#   UN Global SDG Database, maternal mortality ratio (SH_STA_MORT) - https://unstats.un.org/sdgs/dataportal
+#   World Bank WDI, GDP per capita (NY.GDP.PCAP.CD) - https://api.worldbank.org/v2
