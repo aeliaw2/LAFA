@@ -16,7 +16,7 @@ Delete these comments before the final release.
 
 - **Abigail Liaw**: FAOSTAT and UN SDG data pipelines (acquisition, quality assessment, cleaning), project coordination, README editing.
 - **Hamza Ahmed**: Developed the Python data analysis script, generated visualizations examining relationships between GDP per capita, undernourishment, and maternal mortality, and wrote the Summary, Findings, and Challenges sections of the final README.
-- **Olusegun Fajinmi**:
+- **Olusegun Fajinmi**: Worked on the World Bank WDI data pipeline (acquisition, quality assessment, cleaning), the run-all script and requirements file, the ethical and legal, workflow and reproducibility, and timeline sections of the project plan, and the Storage and organization, Reproducing and References sections of this README.
 - **Shannon Ahn**: Shared country-code helper; integration of the datasets with 3-year averages and n_years tracking; post-integration quality assessment; integration diagram and integrated-table data dictionary entries
 
 ## Summary
@@ -58,8 +58,19 @@ After cleaning, the file has one row per country and window (203 countries × 24
 
 ### World Bank WDI: GDP per capita
 
-<!-- Owner: Olusegun. Same structure as the FAOSTAT section. -->
+Source: World Bank, World Development Indicators, indicator NY.GDP.PCAP.CD (GDP per capita, current US$), downloaded from the World Bank API
 
+Raw files: data/raw/wdi_gdp_per_capita.json and data/raw/wdi_countries.json, each with a SHA-256 checksum file (.sha256), downloaded by scripts/acquire_wdi.py
+
+Cleaned file: data/cleaned/wdi_gdp_per_capita.csv
+
+The full WDI download is about 198 MB, so we request only this one indicator, for 2000 to 2025. The API returns records in pages; acquire_wdi.py requests every page and saves all records in one JSON file. The file is semi-structured: a list of records, each with nested fields. The fields we use are the country name, countryiso3code (the ISO3 country code), date (the year, stored as text) and value (GDP per capita, blank when the World Bank has no value). The second file, wdi_countries.json, is the World Bank's country list. Each entry has a region, and regional and income groups carry the region "Aggregates", which is how we tell them apart from countries.
+
+The download has 6,916 rows covering 26 years, 2000 to 2025. They hold 217 countries, 44 regional or income groups (such as World and High income), and 130 rows with no ISO3 code. Values range from $109.59 to $288,001.57. The highest values belong to Monaco and Liechtenstein, two very small, wealthy economies. After cleaning, the file has one row per country and year (217 countries × 26 years = 5,642 rows).
+
+Relation to the research questions: GDP per capita is our measure of economic development (supporting questions 1 and 3).
+
+Ethical and legal constraints: World Bank data are licensed under Creative Commons Attribution 4.0 (CC BY 4.0) unless an indicator's own metadata says otherwise. This allows us to redistribute the raw file in this repository and to publish modified versions, as long as we credit the World Bank and state what we changed (see Data cleaning and References). Values are in current US dollars, so they are not adjusted for inflation or for price differences between countries, and comparisons across years or countries should keep that in mind. The data are national aggregates, so they contain no personal information.
 ### UN SDG Database: Maternal mortality ratio
 
 - **Source:** United Nations Statistics Division, Global SDG Indicators Database, indicator 3.1.1, series SH_STA_MORT. The estimates are produced by the UN Maternal Mortality Estimation Inter-Agency Group (WHO, UNICEF, UNFPA, the World Bank Group and UN DESA Population Division).
@@ -76,8 +87,22 @@ The maternal mortality ratio is the number of maternal deaths per 100,000 live b
 
 ### Storage and organization
 
-<!-- Owner: Olusegun. Folder structure (data/raw, data/cleaned, data/integrated, scripts, reports, figures, docs), naming conventions, file formats (zip/CSV, JSON, CSV). -->
+Everything lives in one GitHub repository with one folder per kind of file:
 
+Folder	What it holds
+data/raw/	Original downloads, exactly as received, each with a .sha256 checksum file
+data/cleaned/	One cleaned CSV per dataset
+data/integrated/	The combined country-period table, integrated.csv
+scripts/	One script per step, plus the shared helper country_codes.py
+reports/	Quality-check results and the integration log (plain text)
+figures/	The three scatterplots (PNG)
+docs/	The data dictionary
+
+run_all.sh, requirements.txt, README.md, ProjectPlan.md and StatusReport.md sit in the project root.
+
+Naming conventions: file names are lowercase with underscores. Data files start with their source (faostat_, sdg_, wdi_), and scripts start with the step they do (acquire_, assess_, clean_). A checksum file has the raw file's name plus .sha256. All datasets share the column names iso3 and year, so they join without renaming.
+
+File formats: raw files stay in the format we downloaded them in: a zip holding a CSV for FAOSTAT, and JSON for the UN SDG and WDI data. Everything we produce is CSV (cleaned and integrated data), plain text (reports) or PNG (figures). The largest file is the 4.3 MB SDG download, well under GitHub's 50 MB limit, so we don't need Box.
 ## Data quality
 
 <!-- Whole section: 500–1,000 words. Must cover accuracy, completeness, timeliness and consistency, before AND after integration. -->
@@ -95,8 +120,10 @@ Full results: [`reports/faostat_quality.txt`](reports/faostat_quality.txt), prod
 
 #### World Bank WDI
 
-<!-- Owner: Olusegun. Summarize reports/wdi_quality.txt with the same four bullets. -->
-
+- **Accuracy:** all values are numbers, and none is zero or negative. Values range from $109.59 to $288,001.57 (Monaco in 2024), with a median of $5,569.17. All are in current US dollars, so they are not adjusted for inflation.
+- **Completeness:** 214 of 5,642 country-years (3.8%) are missing. Three countries have no values at all (British Virgin Islands, Gibraltar and North Korea), and Eritrea has none after 2011. In each year, 186 to 214 countries have a value.
+- **Timeliness:** 26 years, from 2000 to 2025. 186 countries have a value in the latest year, 2025.
+- **Consistency:** one unit (current US$), every year is a four-digit number, and there are no duplicate country-year rows. The file already uses ISO3 codes, so no code conversion is needed. It also contains 130 rows with no ISO3 code and 44 regional or income groups, which cleaning removes.
 #### UN SDG
 
 Full results: [`reports/sdg_quality.txt`](reports/sdg_quality.txt), produced by [`scripts/assess_sdg.py`](scripts/assess_sdg.py).
@@ -143,8 +170,14 @@ The three datasets describe the same entities (countries) over overlapping perio
 
 ### World Bank WDI
 
-<!-- Owner: Olusegun. -->
+[`scripts/clean_wdi.py`](scripts/clean_wdi.py) produces [`data/cleaned/wdi_gdp_per_capita.csv`](data/cleaned/wdi_gdp_per_capita.csv) (5,642 rows: 217 countries × 26 years, 214 blank values). The World Bank already uses ISO3 codes, so the main work was removing rows that are not countries.
 
+| Operation | Quality issue it addresses |
+|---|---|
+| Drop the 44 regional and income groups (World, High income, ...) that the World Bank labels "Aggregates" (1,144 rows) | Regions would be counted alongside their own countries |
+| Drop the 130 rows with no ISO3 code | Consistency: they can't be matched to the other sources |
+| Convert years from text to whole numbers (`"2015"` → `2015`) | Consistency: same year type as the other sources |
+| Convert values to numbers; the 214 missing country-years stay blank, not 0 | Accuracy and completeness: no invented values |
 ### UN SDG
 
 [`scripts/clean_sdg.py`](scripts/clean_sdg.py) produces [`data/cleaned/sdg_maternal_mortality.csv`](data/cleaned/sdg_maternal_mortality.csv) (4,680 rows: 195 countries × 24 years, no blank values). The data needed less cleaning than FAOSTAT: the main work was making the country codes and years match the other sources.
@@ -278,14 +311,43 @@ Overall, these challenges demonstrated the importance of data quality, consisten
 
 ## Reproducing
 
-<!-- Owner: Olusegun. Exact steps from a fresh clone: git clone, check out the final-project release, Python version, pip install -r requirements.txt, bash run_all.sh, and which outputs to expect where. Mention that the SDG and WDI downloads need internet access. -->
+Before you start: you need Python 3.10 or newer, Git, and internet access, because the UN SDG and WDI data are downloaded from their APIs. On Windows, run the commands in Git Bash.
 
+Clone the repository and open it:
+git clone https://github.com/aeliaw2/LAFA
+cd LAFA
+Check out the final release: git checkout [RELEASE TAG NAME]
+Install the packages:
+pip install -r requirements.txt
+Run the whole workflow:
+bash run_all.sh
+
+run_all.sh runs every script in order: acquire, assess and clean for each of the three datasets, then integration, the post-integration quality check and the analysis. It uses relative paths, so run it from the project root without editing anything.
+
+What you should get:
+
+Where	What
+data/raw/	The three downloads and their .sha256 checksum files
+data/cleaned/	faostat_undernourishment.csv, sdg_maternal_mortality.csv and wdi_gdp_per_capita.csv
+data/integrated/integrated.csv	The combined table (4,872 rows)
+reports/	Quality reports for each dataset, integrated_quality.txt, integration_log.txt and analysis_results.txt
+figures/	The three scatterplots
+
+Checksums: the first run saves a checksum next to each raw file. Later runs stop with an error if a download has changed, for example if the World Bank publishes new data. To accept the new version, delete that .sha256 file and run the workflow again.
 
 ## References
 
-<!-- Owner: Olusegun (everyone sends their citations). Every dataset and every software package used: pandas, requests, pycountry, matplotlib, ... -->
-
 Food and Agriculture Organization of the United Nations. (2026). *FAOSTAT: Suite of Food Security Indicators* [Data set]. FAOSTAT. https://www.fao.org/faostat/en/#data/FS
+
+Harris, C. R., Millman, K. J., van der Walt, S. J., et al. (2020). Array programming with NumPy. *Nature, 585*, 357–362. https://doi.org/10.1038/s41586-020-2649-2
+
+Hunter, J. D. (2007). Matplotlib: A 2D graphics environment. *Computing in Science & Engineering, 9*(3), 90–95. https://doi.org/10.1109/MCSE.2007.55
+
+McKinney, W. (2010). Data structures for statistical computing in Python. *Proceedings of the 9th Python in Science Conference*, 56–61. https://doi.org/10.25080/Majora-92bf1922-00a
+
+pycountry [Computer software]. Python Package Index. https://pypi.org/project/pycountry/
+
+Requests: HTTP for Humans [Computer software]. Python Software Foundation. https://requests.readthedocs.io/
 
 United Nations Statistics Division. (2026). *SDG indicator 3.1.1: Maternal mortality ratio (SH_STA_MORT)* [Data set]. United Nations Global SDG Indicators Database. https://unstats.un.org/sdgs/dataportal
 
