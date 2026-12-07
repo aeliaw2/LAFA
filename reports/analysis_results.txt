@@ -1,0 +1,20 @@
+IS 477 analysis: data/integrated/integrated.csv
+Rows in integrated table: 4,872
+Distinct country identifiers: 203
+Year range (middle years if 3-year windows): 2001–2024
+GDP per capita: 4,716 available; 156 missing/invalid
+Undernourishment: 4,014 available; 858 missing/invalid
+Maternal mortality ratio: 4,632 available; 240 missing/invalid
+
+Pairwise correlations use available country-period rows and are descriptive, not causal.
+gdp_vs_undernourishment.png: N=3,963, Pearson r=-0.416, Spearman rho=-0.813
+gdp_vs_maternal_mortality.png: N=4,549, Pearson r=-0.378, Spearman rho=-0.808
+undernourishment_vs_maternal_mortality.png: N=3,942, Pearson r=0.643, Spearman rho=0.821
+Rows with all three indicators: 3,915
+
+Change over time, 2000-2002 vs 2021-2023 (countries with a value in both windows):
+GDP per capita: N=194, median 1,895.7 -> 6,668.8; fell in 4, unchanged in 0, rose in 190
+Undernourishment: N=166, median 9.3 -> 5.2; fell in 93, unchanged in 39, rose in 34
+Maternal mortality ratio: N=193, median 70.6 -> 63.2; fell in 149, unchanged in 0, rose in 44
+
+Note: Some country-period observations may repeat countries across years. Interpret correlations as pooled descriptive associations, not independent country-level tests.

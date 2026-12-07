@@ -1,0 +1,100 @@
+{
+  "@context": {
+    "@vocab": "http://www.w3.org/ns/dcat#",
+    "dct": "http://purl.org/dc/terms/",
+    "vcard": "http://www.w3.org/2006/vcard/ns#",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "title": "dct:title",
+    "description": "dct:description",
+    "identifier": "dct:identifier",
+    "license": {"@id": "dct:license", "@type": "@id"},
+    "issued": "dct:issued",
+    "creator": "dct:creator",
+    "source": {"@id": "dct:source", "@type": "@id"},
+    "temporal": "dct:temporal",
+    "spatial": "dct:spatial",
+    "language": "dct:language",
+    "conformsTo": {"@id": "dct:conformsTo", "@type": "@id"},
+    "fn": "vcard:fn",
+    "hasURL": {"@id": "vcard:hasURL", "@type": "@id"},
+    "name": "foaf:name",
+    "downloadURL": {"@id": "downloadURL", "@type": "@id"},
+    "landingPage": {"@id": "landingPage", "@type": "@id"}
+  },
+  "@type": "Dataset",
+  "@id": "https://github.com/aeliaw2/LAFA",
+  "identifier": "https://github.com/aeliaw2/LAFA/releases/tag/final-project",
+  "title": "Economic Development, Food Insecurity, and Maternal Mortality Across Countries",
+  "description": "A country-level dataset that integrates GDP per capita (World Bank World Development Indicators, NY.GDP.PCAP.CD), the prevalence of undernourishment (FAOSTAT Suite of Food Security Indicators, item 210041) and the maternal mortality ratio (UN Global SDG Indicators Database, SH_STA_MORT). Annual GDP and maternal mortality values are averaged over FAOSTAT's 3-year windows and joined on ISO3 country code and the window's middle year, giving one row per country and window (203 countries x 24 windows, 2000-2002 to 2023-2025, 4,872 rows). The repository includes the raw downloads with SHA-256 checksums, quality assessments before and after integration, cleaning and integration scripts, an automated workflow (run_all.sh) and a descriptive analysis.",
+  "keyword": [
+    "maternal mortality",
+    "undernourishment",
+    "food insecurity",
+    "GDP per capita",
+    "economic development",
+    "Sustainable Development Goals",
+    "data integration",
+    "data curation",
+    "FAOSTAT",
+    "World Development Indicators"
+  ],
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "issued": "2026-12-07",
+  "language": "en",
+  "theme": ["health", "food security", "economics"],
+  "landingPage": "https://github.com/aeliaw2/LAFA",
+  "contactPoint": {
+    "@type": "vcard:Individual",
+    "fn": "Abigail Liaw",
+    "hasURL": "https://github.com/aeliaw2/LAFA/issues"
+  },
+  "creator": [
+    {"@type": "foaf:Person", "name": "Abigail Liaw"},
+    {"@type": "foaf:Person", "name": "Hamza Ahmed"},
+    {"@type": "foaf:Person", "name": "Olusegun Fajinmi"},
+    {"@type": "foaf:Person", "name": "Shannon Ahn"}
+  ],
+  "temporal": {
+    "@type": "dct:PeriodOfTime",
+    "startDate": "2000-01-01",
+    "endDate": "2025-12-31"
+  },
+  "spatial": "Global, country level (ISO 3166-1 alpha-3 codes)",
+  "source": [
+    "https://www.fao.org/faostat/en/#data/FS",
+    "https://unstats.un.org/sdgs/dataportal",
+    "https://databank.worldbank.org/source/world-development-indicators"
+  ],
+  "distribution": [
+    {
+      "@type": "Distribution",
+      "title": "Integrated country-window table",
+      "description": "One row per country and FAOSTAT 3-year window with undernourishment, GDP per capita and maternal mortality. Columns are described in docs/data_dictionary.md.",
+      "downloadURL": "https://raw.githubusercontent.com/aeliaw2/LAFA/final-project/data/integrated/integrated.csv",
+      "mediaType": "text/csv",
+      "conformsTo": "https://github.com/aeliaw2/LAFA/blob/final-project/docs/data_dictionary.md",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "@type": "Distribution",
+      "title": "Cleaned FAOSTAT prevalence of undernourishment",
+      "downloadURL": "https://raw.githubusercontent.com/aeliaw2/LAFA/final-project/data/cleaned/faostat_undernourishment.csv",
+      "mediaType": "text/csv",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "@type": "Distribution",
+      "title": "Cleaned UN SDG maternal mortality ratio",
+      "downloadURL": "https://raw.githubusercontent.com/aeliaw2/LAFA/final-project/data/cleaned/sdg_maternal_mortality.csv",
+      "mediaType": "text/csv",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "@type": "Distribution",
+      "title": "Cleaned World Bank GDP per capita",
+      "downloadURL": "https://raw.githubusercontent.com/aeliaw2/LAFA/final-project/data/cleaned/wdi_gdp_per_capita.csv",
+      "mediaType": "text/csv",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ]
+}

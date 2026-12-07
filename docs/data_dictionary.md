@@ -30,7 +30,14 @@ One row per country and year (4,680 rows: 195 countries × 24 years, 2000–2023
 
 ## `data/cleaned/wdi_gdp_per_capita.csv`
 
-<!-- Owner: Olusegun -->
+One row per country and year (5,642 rows: 217 countries × 26 years, 2000–2025). Produced by [`scripts/clean_wdi.py`](../scripts/clean_wdi.py).
+
+| Column | Type | Description | Example |
+|---|---|---|---|
+| `iso3` | text | ISO 3166-1 alpha-3 country code, from the World Bank's `countryiso3code` field | `AFG` |
+| `country` | text | Country name as published by the World Bank | `Afghanistan` |
+| `year` | integer | Calendar year | `2010` |
+| `gdp_per_capita` | decimal (current US$) | GDP per capita in current US dollars (indicator NY.GDP.PCAP.CD), not adjusted for inflation. Blank if the World Bank has no value (214 rows) | `560.621505463146` |
 
 ## `data/integrated/integrated.csv`
 

@@ -1,8 +1,9 @@
 """Download GDP per capita (current US$) from the World Bank WDI API and verify it with SHA-256.
 
-First run: saves the file and its checksum to data/raw/<file>.sha256.
-Later runs: download again and stop with an error if the file has changed.
-If the World Bank has published a data update and you want to accept it, delete the .sha256 files and rerun.
+If a file is already in data/raw/ (it is committed to the repository), the script does not
+download it again: it checks the file against its saved checksum and stops with an error if
+they differ. If a file is missing, the script downloads it and saves its checksum to
+data/raw/<file>.sha256. To download fresh data, delete the .json and .sha256 files and rerun.
 """
 import hashlib
 import json
@@ -66,8 +67,14 @@ def main():
                      f"?format=json&per_page=20000&date={START_YEAR}:{END_YEAR}")
     country_url = f"{BASE}/country?format=json&per_page=400"
 
-    save_and_verify(INDICATOR_FILE, fetch_all(indicator_url))
-    save_and_verify(COUNTRY_FILE, fetch_all(country_url))
+    for path, url in [(INDICATOR_FILE, indicator_url), (COUNTRY_FILE, country_url)]:
+        if path.exists():  # already downloaded and committed: check it instead of downloading
+            saved = path.with_name(path.name + ".sha256").read_text().split()[0]
+            if sha256(path) != saved:
+                sys.exit(f"ERROR: {path.name} does not match its saved checksum.")
+            print(f"{path.name}: already downloaded, checksum matches ({saved[:12]}...)")
+        else:
+            save_and_verify(path, fetch_all(url))
 
 
 if __name__ == "__main__":

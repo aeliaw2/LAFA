@@ -10,7 +10,7 @@ Outputs:
     figures/undernourishment_vs_maternal_mortality.png
     reports/analysis_results.txt
 
-Requires pandas, numpy, matplotlib. This script does not download or modify source data.
+Requires pandas, numpy, matplotlib and scipy (pandas uses scipy for Spearman correlations). This script does not download or modify source data.
 """
 import argparse
 from pathlib import Path
@@ -123,6 +123,19 @@ def main():
             lines.append(f"{fname}: N={n:,}, correlation unavailable (insufficient variation/data)")
     complete = values.dropna()
     lines.append(f"Rows with all three indicators: {len(complete):,}")
+
+    # Supporting question 3: change over time. Compare the first window with the last window
+    # that has three full years of maternal mortality (the SDG data end in 2023).
+    if {"window", "iso3"} <= set(df.columns):
+        first, last = "2000-2002", "2021-2023"
+        lines.append(f"\nChange over time, {first} vs {last} (countries with a value in both windows):")
+        for key, label in (("gdp", "GDP per capita"), ("food", "Undernourishment"), ("mmr", "Maternal mortality ratio")):
+            start = values.loc[df["window"] == first, key].set_axis(df.loc[df["window"] == first, "iso3"])
+            end = values.loc[df["window"] == last, key].set_axis(df.loc[df["window"] == last, "iso3"])
+            both = pd.concat([start, end], axis=1, keys=["start", "end"]).dropna()
+            lines.append(f"{label}: N={len(both)}, median {both['start'].median():,.1f} -> {both['end'].median():,.1f}; "
+                         f"fell in {(both['end'] < both['start']).sum()}, unchanged in {(both['end'] == both['start']).sum()}, "
+                         f"rose in {(both['end'] > both['start']).sum()}")
     lines.append("\nNote: Some country-period observations may repeat countries across years. Interpret correlations as pooled descriptive associations, not independent country-level tests.")
     args.report.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
